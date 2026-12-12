@@ -1,7 +1,7 @@
 # 分鏡表：持久跟大小無關，跟這塊肌肉有關
 
 - 模式：A（無聲版，字幕＋動畫）
-- 長度：49.82 秒（閱讀速度 6.5 字／秒，句間 0.3 秒）。下表秒數是 69 秒版，50 秒版依 timing/lines.json 等比例換算，畫面內容不變
+- 長度：49.01 秒（AI 女聲配音 inputs/voice-ai-49.wav）。下表秒數是最早的 69 秒無聲版，現行版本依 timing/lines.json 換算，畫面內容不變
 - 時間來源：timing/lines.json、timing/words.json（silent-timing.py）
 - 配色：brands/ariel/brand.md（純黑 `--bg`、酒紅 `--r3` 主角、香檳金 `--r2` 重點數字、灰紫 `--r4` 對照）
 - 身體只用簡單幾何形，不畫寫實身體、不畫生殖器官

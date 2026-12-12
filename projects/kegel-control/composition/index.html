@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- GSAP 由 prepare-composition.py 從 node_modules 複製（不走 CDN） -->
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* 品牌配色：brands/ariel/brand.md */
+      :root {
+        --bg: #0e0b0d; --ink: #f4f1e8; --hi: #ffffff; --muted: #a89ca3;
+        --r1: #ff8a5b; --r2: #e8c98a; --r3: #c8355a; --r4: #8a7f86;
+        --soft: rgba(244, 241, 232, 0.1);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+      .title { left: 65px; top: 200px; font-size: 108px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+        background: var(--hi); color: var(--bg); border-radius: 999px;
+        padding: 13px 37px; font-size: 41px; font-weight: 900; line-height: 1.2;
+      }
+      .card {
+        background: var(--soft); border-radius: 36px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center;
+      }
+      .footnote { left: 76px; right: 76px; text-align: center; font-size: 37px; font-weight: 700; color: var(--muted); }
+      .bar { left: 65px; overflow: hidden; white-space: nowrap; height: 150px; border-radius: 32px; display: flex; align-items: center; padding: 0 40px; }
+      .bar b { font-size: 84px; font-weight: 900; line-height: 1; }
+      .barlab { left: 65px; font-size: 46px; font-weight: 700; }
+      .ring { position: absolute; inset: -20px; border: 10px solid var(--hi); border-radius: 46px; }
+      .dots { left: 155px; top: 400px; width: 770px; display: grid; grid-template-columns: repeat(8, 70px); gap: 30px; }
+      .dot { width: 70px; height: 70px; border-radius: 50%; background: var(--r4); }
+      .step { left: 65px; width: 950px; height: 160px; border-radius: 32px; display: flex; align-items: center; gap: 24px; padding: 0 40px; font-size: 54px; font-weight: 900; }
+      .cnt { left: 0; right: 0; top: 960px; text-align: center; font-size: 150px; font-weight: 900; color: var(--r2); line-height: 1; }
+
+      #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 72px; font-weight: 700; line-height: 1.35; text-wrap: balance; opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="69.01" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="69.01" data-track-index="9" data-volume="1"></audio>
+
+      <!-- S1 開場（0–5.00） -->
+      <section id="g1" class="clip scene" data-start="0" data-duration="5.00" data-track-index="1">
+        <h1 id="s1-title" class="abs" style="left:0;right:0;top:420px;text-align:center;font-size:170px;font-weight:900;line-height:1.1">撐不久<span style="color:var(--r3)">？</span></h1>
+        <div id="s1-sub" class="abs" style="left:0;right:0;top:720px;text-align:center">
+          <span class="pill" style="font-size:52px;padding:18px 44px">可能是一塊肌肉沒練到 <span class="emo">👀</span></span>
+        </div>
+      </section>
+
+      <!-- S2 大小調查（5.00–14.02） -->
+      <section id="g2" class="clip scene" data-start="5.00" data-duration="9.60" data-track-index="1">
+        <h1 id="s2-title" class="abs title">大小，誰在擔心？</h1>
+        <div id="s2-n" class="abs" style="left:65px;top:350px;font-size:46px;font-weight:700;color:var(--muted)">52,031 人調查</div>
+        <div id="s2-l1" class="abs barlab" style="top:500px"><span class="emo">👩</span> 女生滿意另一半的大小</div>
+        <div id="s2-b1" class="abs bar" style="top:580px;width:808px;background:var(--r2);color:var(--bg)"><b>85%</b></div>
+        <div id="s2-l2" class="abs barlab" style="top:820px"><span class="emo">👨</span> 男生滿意自己的</div>
+        <div id="s2-b2" class="abs bar" style="top:900px;width:523px;background:var(--r4);color:var(--bg)"><b>55%</b></div>
+        <div id="s2-fn" class="abs footnote" style="top:1180px">Lever 等人, 2006</div>
+      </section>
+
+      <!-- S3 語氣（14.02–16.20） -->
+      <section id="g3" class="clip scene" data-start="14.60" data-duration="1.60" data-track-index="1">
+        <div id="s3-emo" class="abs emo" style="left:0;right:0;top:600px;text-align:center;font-size:300px">😼</div>
+      </section>
+
+      <!-- S4 骨盆底肌（16.20–27.62） -->
+      <section id="g4" class="clip scene" data-start="16.20" data-duration="11.42" data-track-index="1">
+        <h1 id="s4-title" class="abs title">骨盆底肌</h1>
+        <svg id="s4-svg" class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+          <!-- 簡化骨盆：兩側髂骨＋碗狀輪廓（純幾何） -->
+          <path id="s4-pelvis" d="M190,430 C200,640 270,780 390,880 M890,430 C880,640 810,780 690,880" fill="none" stroke="#8a7f86" stroke-width="18" stroke-linecap="round" />
+          <circle id="s4-hk1" cx="390" cy="880" r="18" fill="#e8c98a" />
+          <circle id="s4-hk2" cx="690" cy="880" r="18" fill="#e8c98a" />
+          <g id="s4-hammock">
+            <path d="M390,880 Q540,1010 690,880" fill="none" stroke="#c8355a" stroke-width="34" stroke-linecap="round" />
+          </g>
+        </svg>
+        <div id="s4-ring" class="abs" style="left:340px;top:830px;width:400px;height:200px;border:10px solid #fff;border-radius:100px"></div>
+        <div id="s4-lab" class="abs" style="left:0;right:0;top:1080px;text-align:center"><span class="pill">像一張吊床</span></div>
+        <div id="s4-brake" class="abs card" style="left:420px;top:560px;width:240px;height:240px">
+          <span class="emo" style="font-size:110px">🛑</span><span style="font-size:44px;font-weight:900">踩煞車</span>
+        </div>
+      </section>
+
+      <!-- S5 研究＋S6 研究限制（27.62–43.04） -->
+      <section id="g5" class="clip scene" data-start="27.62" data-duration="15.42" data-track-index="1">
+        <div id="s5body" class="abs" style="inset:0">
+          <h1 id="s5-title" class="abs title">研究這樣說</h1>
+          <div id="s5-dots" class="abs dots">
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i>
+          </div>
+          <div id="s5-wk" class="abs pill" style="right:65px;top:215px;font-size:46px">練 12 週</div>
+          <div id="s5-33" class="abs" style="left:65px;top:880px;font-size:64px;font-weight:900"><span style="color:var(--r3);font-size:96px">33</span> / 40 比較控制得住</div>
+          <div id="s5-short" class="abs" style="left:65px;top:1030px;height:100px;width:206px;border-radius:24px;background:var(--r4)"></div>
+          <div id="s5-shortlab" class="abs" style="left:295px;top:1048px;font-size:50px;font-weight:900">約 30 秒</div>
+          <div id="s5-long" class="abs bar" style="top:1150px;height:100px;width:950px;background:var(--r2);color:var(--bg)"><b style="font-size:56px">約 2 分半</b></div>
+          <div id="s5-fn" class="abs footnote" style="top:1280px">Pastore 等人, 2014</div>
+        </div>
+        <div id="s6-card" class="abs" data-layout-allow-occlusion style="left:110px;top:520px;width:860px;height:480px;border-radius:40px;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:40px;padding:0 60px">
+          <div id="s6-a" style="font-size:56px;font-weight:900"><span class="emo">🔬</span> 小型研究、沒有對照組</div>
+          <div id="s6-b" style="font-size:56px;font-weight:900;line-height:1.3"><span class="emo">🏥</span> 在醫院做復健<br /><span style="font-size:44px;font-weight:700">不只是在家練</span></div>
+        </div>
+      </section>
+
+      <!-- S7 在家練習（43.04–55.48） -->
+      <section id="g7" class="clip scene" data-start="43.04" data-duration="12.44" data-track-index="1">
+        <h1 id="s7-title" class="abs title">在家怎麼開始？<span class="emo">🏠</span></h1>
+        <div id="s7-r1" class="abs step" style="top:420px;background:var(--soft)"><span class="emo" style="font-size:72px">🚽</span>① 找位置：尿到一半憋住</div>
+        <div id="s7-warn" class="abs" style="left:0;right:0;top:620px;text-align:center"><span class="pill" style="font-size:46px"><span class="emo">⚠️</span> 只用來找位置</span></div>
+        <div id="s7-r2" class="abs" style="left:65px;top:770px;font-size:54px;font-weight:900">② 平常這樣練</div>
+        <div id="s7-c" class="abs step" style="top:850px;width:460px;justify-content:center;background:var(--r3);color:var(--ink)">收縮 3 秒</div>
+        <div id="s7-r" class="abs step" style="left:555px;top:850px;width:460px;justify-content:center;background:var(--r4);color:var(--bg)">放鬆 3 秒</div>
+        <div id="s7-cnt" class="abs" style="left:0;right:0;top:1060px;height:170px">
+          <div class="abs cnt n" style="top:0">1</div><div class="abs cnt n" style="top:0">2</div><div class="abs cnt n" style="top:0">3</div><div class="abs cnt n" style="top:0">4</div><div class="abs cnt n" style="top:0">5</div>
+          <div class="abs cnt n" style="top:0">6</div><div class="abs cnt n" style="top:0">7</div><div class="abs cnt n" style="top:0">8</div><div class="abs cnt n" style="top:0">9</div><div class="abs cnt n" style="top:0">× 10</div>
+        </div>
+      </section>
+
+      <!-- S8 結論（55.48–58.77） -->
+      <section id="g8" class="clip scene" data-start="55.48" data-duration="3.29" data-track-index="1">
+        <div id="s8-a" class="abs" style="left:0;right:0;top:420px;text-align:center;font-size:110px;font-weight:900;color:var(--r4)">
+          <span class="emo">📏</span> 大小
+          <div id="s8-strike" class="abs" style="left:330px;right:330px;top:62px;height:14px;border-radius:7px;background:var(--r1)"></div>
+        </div>
+        <div id="s8-b" class="abs" style="left:140px;top:700px;width:800px;height:330px;border-radius:40px;background:var(--r3);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+          <span style="font-size:88px;font-weight:900">骨盆底肌 <span class="emo">💪</span></span>
+          <span style="font-size:72px;font-weight:900">練得起來</span>
+          <div id="s8-ring" class="ring"></div>
+        </div>
+      </section>
+
+      <!-- S9 自我介紹（58.77–60.67） -->
+      <section id="g9" class="clip scene" data-start="58.77" data-duration="1.90" data-track-index="1">
+        <div id="s9-name" class="abs" style="left:0;right:0;top:600px;text-align:center;font-size:190px;font-weight:900;color:var(--r2)">Ariel <span class="emo" style="font-size:140px">😜</span></div>
+      </section>
+
+      <!-- S10 CTA（60.67–69.01）；question、keyword 由 project.json 填入 -->
+      <section id="g10" class="clip scene" data-start="60.67" data-duration="8.34" data-track-index="1">
+        <div id="s10-q" class="abs" data-cta="question" style="left:65px;right:65px;top:330px;text-align:center;font-size:88px;font-weight:900;line-height:1.3;text-wrap:balance">想撐更久，又不想靠藥？</div>
+        <div id="s10-card" class="abs" style="left:110px;top:680px;width:860px;height:380px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
+          <span class="emo" style="font-size:110px">💬</span>
+          <span style="font-size:84px;font-weight:900">留言</span>
+          <span id="s10-kw" data-cta="keyword" style="display:inline-block;background:var(--r3);color:var(--ink);border-radius:40px;padding:10px 40px;font-size:130px;font-weight:900;line-height:1.15">持久</span>
+        </div>
+        <div id="s10-act" class="abs" style="left:65px;right:65px;top:1110px;text-align:center;font-size:58px;font-weight:700;line-height:1.4">私訊送你 <span style="color:var(--r2);font-weight:900">7 天持久練習表</span><br />追蹤我 <span class="emo">👀</span></div>
+      </section>
+
+      <!-- 字幕（prepare-composition.py 依 transcript.srt 產生） -->
+      <div id="captions" class="clip" data-start="0" data-duration="69.01" data-track-index="5" data-hide-from="60.67">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.60" data-e="2.38">撐不久？沒人告訴你</p>
+        <p data-s="2.38" data-e="5.00">可能是一塊肌肉沒練到</p>
+        <p data-s="5.00" data-e="7.22">一份五萬多人的調查裡</p>
+        <p data-s="7.22" data-e="9.44">85%的女生對另一半的</p>
+        <p data-s="9.44" data-e="10.96">大小很滿意</p>
+        <p data-s="10.96" data-e="14.02">但滿意自己的男生，只有55%</p>
+        <p data-s="14.02" data-e="16.20">你們擔心錯地方了</p>
+        <p data-s="16.20" data-e="18.64">真正跟持久有關的，是這塊</p>
+        <p data-s="18.64" data-e="19.93">骨盆底肌</p>
+        <p data-s="19.93" data-e="23.00" style="font-size:70px">它在你兩腿中間，像一張吊床</p>
+        <p data-s="23.00" data-e="25.00">射精時就是它在收縮</p>
+        <p data-s="25.00" data-e="27.62">練得越有力，越能踩煞車</p>
+        <p data-s="27.62" data-e="29.84">有研究找了40個很快</p>
+        <p data-s="29.84" data-e="30.96">就射的男生</p>
+        <p data-s="30.96" data-e="33.13">練骨盆底肌12週</p>
+        <p data-s="33.13" data-e="35.80">練完，33個人比較控制得住</p>
+        <p data-s="35.80" data-e="38.87">平均從30秒拉長到兩分半</p>
+        <p data-s="38.87" data-e="40.64">不過這是小型研究</p>
+        <p data-s="40.64" data-e="43.04">而且是在醫院做復健</p>
+        <p data-s="43.04" data-e="44.94">在家怎麼開始？</p>
+        <p data-s="44.94" data-e="46.50">尿尿到一半憋住</p>
+        <p data-s="46.50" data-e="48.23">用到的就是它</p>
+        <p data-s="48.23" data-e="49.57">只用來找位置</p>
+        <p data-s="49.57" data-e="51.97">別每次尿尿都這樣練</p>
+        <p data-s="51.97" data-e="54.19">平常收縮3秒，放鬆3秒</p>
+        <p data-s="54.19" data-e="55.48">做10下</p>
+        <p data-s="55.48" data-e="56.59">大小改不了</p>
+        <p data-s="56.59" data-e="58.77">這塊肌肉練得起來</p>
+        <p data-s="58.77" data-e="60.67">我是Ariel</p>
+        <p data-s="60.67" data-e="63.07">想撐更久，又不想靠藥？</p>
+        <p data-s="63.07" data-e="64.62">追蹤我，留言「持久」</p>
+        <p data-s="64.62" data-e="66.18">私訊送你一份7</p>
+        <p data-s="66.18" data-e="67.91">天持久練習表！</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: -54 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: -86, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeIn = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "none" }, t);
+      const fadeOut = (s, t, to = 0) => tl.to(s, { opacity: to, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.025) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t);
+      };
+
+      // S1：標題第 0 格就在
+      pop("#s1-sub", 2.8);
+
+      // S2
+      fadeUp("#s2-title", 5.05);
+      fadeUp("#s2-n", 5.44);
+      fadeUp("#s2-l1", 7.0);
+      tl.fromTo("#s2-b1", { opacity: 0, width: 0 }, { opacity: 1, width: 808, duration: 0.6, ease: "power2.out" }, 7.22);
+      fadeUp("#s2-l2", 11.0);
+      tl.fromTo("#s2-b2", { opacity: 0, width: 0 }, { opacity: 1, width: 523, duration: 0.6, ease: "power2.out" }, 12.9);
+      fadeIn("#s2-fn", 11.0);
+
+      // S3
+      pop("#s3-emo", 14.62);
+
+      // S4
+      gsap.set(["#s4-hammock", "#s4-ring", "#s4-lab", "#s4-brake", "#s4-hk1", "#s4-hk2"], { opacity: 0 });
+      fadeUp("#s4-title", 16.25);
+      tl.fromTo("#s4-pelvis", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 16.6);
+      tl.fromTo("#s4-hammock", { opacity: 0, scaleX: 0.2, svgOrigin: "540 880" }, { opacity: 1, scaleX: 1, duration: 0.5, ease: "power2.out" }, 18.64);
+      fadeIn("#s4-ring", 19.0);
+      breathe("#s4-ring", 19.3, 21.5, 1.03);
+      fadeOut("#s4-ring", 21.8);
+      fadeIn("#s4-hk1", 22.16);
+      fadeIn("#s4-hk2", 22.16);
+      fadeUp("#s4-lab", 22.16);
+      // 收縮：弧線往上收緊再放鬆（有限次數）
+      tl.to("#s4-hammock", { scaleY: 0.45, svgOrigin: "540 880", duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 24.56);
+      pop("#s4-brake", 26.78);
+
+      // S5
+      fadeUp("#s5-title", 27.7);
+      fadeUp("#s5-wk", 32.07);
+      gsap.utils.toArray("#s5-dots .dot").forEach((d, i) => {
+        tl.fromTo(d, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 28.73 + i * 0.03);
+        if (i < 33) tl.to(d, { backgroundColor: "#c8355a", duration: 0.2 }, 33.58 + i * 0.03);
+      });
+      fadeUp("#s5-33", 33.8);
+      tl.fromTo("#s5-short", { opacity: 0, scaleX: 0, transformOrigin: "0% 50%" }, { opacity: 1, scaleX: 1, duration: 0.45 }, 36.47);
+      fadeIn("#s5-shortlab", 36.6);
+      tl.fromTo("#s5-long", { opacity: 0, width: 0 }, { opacity: 1, width: 950, duration: 0.8, ease: "power2.out" }, 37.8);
+      fadeIn("#s5-fn", 33.6);
+      // S6：疊加研究限制卡
+      gsap.set(["#s6-a", "#s6-b"], { opacity: 0 });
+      fadeOut("#s5body", 39.5, 0.2);
+      pop("#s6-card", 39.55);
+      fadeUp("#s6-a", 39.8);
+      fadeUp("#s6-b", 40.9);
+
+      // S7
+      fadeUp("#s7-title", 43.1);
+      slideIn("#s7-r1", 46.06);
+      pop("#s7-warn", 48.23);
+      fadeUp("#s7-r2", 52.0);
+      slideIn("#s7-c", 52.41);
+      slideIn("#s7-r", 53.3);
+      const ns = gsap.utils.toArray("#s7-cnt .n");
+      gsap.set(ns, { opacity: 0 });
+      ns.forEach((n, i) => {
+        tl.set(n, { opacity: 1 }, 54.2 + i * 0.06);
+        if (i < ns.length - 1) tl.set(n, { opacity: 0 }, 54.2 + (i + 1) * 0.06);
+      });
+
+      // S8
+      fadeUp("#s8-a", 55.5);
+      tl.fromTo("#s8-strike", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4 }, 56.0);
+      pop("#s8-b", 57.48);
+      fadeIn("#s8-ring", 57.9);
+      breathe("#s8-ring", 57.9, 58.75, 1.02);
+
+      // S9
+      pop("#s9-name", 58.8);
+
+      // S10 CTA
+      fadeUp("#s10-q", 60.7);
+      pop("#s10-card", 64.18);
+      breathe("#s10-kw", 64.6, 68.9, 1.06);
+      fadeUp("#s10-act", 65.96);
+
+      // 字幕
+      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      document.querySelectorAll("#captions p").forEach((p) => {
+        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        if (s >= hideFrom) return;
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 69.01);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
